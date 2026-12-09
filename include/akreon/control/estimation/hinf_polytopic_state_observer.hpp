@@ -112,6 +112,7 @@ struct HinfPolytopicStateObserver {
    *
    * @return L
    */
+  [[nodiscard("Check the numerical event before using the gain")]]
   constexpr auto L(const QMat& Q, const WMat& W) const {
     return VertexObserver().L(Q, W);
   }

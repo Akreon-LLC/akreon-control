@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.30)
-project(AkreonControl VERSION 0.1.0 LANGUAGES CXX)
+project(AkreonControl VERSION 0.1.2 LANGUAGES CXX)
 option(BUILD_UNIT_TESTS "Build Catch2 unit tests" ${PROJECT_IS_TOP_LEVEL})
 option(BUILD_FUNCTIONAL_TESTS "Build functional tests" ${PROJECT_IS_TOP_LEVEL})
 option(AKREON_CONTROL_ENABLE_SANITIZERS "Instrument Control C++ tests and examples with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)

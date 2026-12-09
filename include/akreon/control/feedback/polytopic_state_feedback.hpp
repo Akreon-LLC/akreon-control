@@ -111,6 +111,7 @@ struct PolytopicStateFeedback {
    *
    * @return K
    */
+  [[nodiscard("Check the numerical event before using the gain")]]
   constexpr auto K(const PMat& P, const YMat& Y) const {
     return VertexFeedback().K(P, Y);
   }

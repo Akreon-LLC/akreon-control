@@ -112,6 +112,7 @@ struct H2PolytopicStateFeedback {
    *
    * @return K
    */
+  [[nodiscard("Check the numerical event before using the gain")]]
   constexpr auto K(const QMat& Q, const YMat& Y) const {
     return VertexFeedback().K(Q, Y);
   }

@@ -24,6 +24,7 @@ namespace control {
  * @return tuple(K, numerical event)
  */
 template <linalg::SquareMatrix PMat, linalg::MatrixContainer YMat>
+[[nodiscard("Check the numerical event before using the gain")]]
 constexpr auto recover_state_feedback_gain(const PMat& P, const YMat& Y) {
   using T = linalg::matrix_scalar_t<PMat>;
   static constexpr std::size_t InputDim = linalg::mat_rows_v<YMat>;
@@ -54,6 +55,7 @@ constexpr auto recover_state_feedback_gain(const PMat& P, const YMat& Y) {
  * @return tuple(L, numerical event)
  */
 template <linalg::SquareMatrix QMat, linalg::MatrixContainer WMat>
+[[nodiscard("Check the numerical event before using the gain")]]
 constexpr auto recover_state_observer_gain(const QMat& Q, const WMat& W) {
   using T = linalg::matrix_scalar_t<QMat>;
   static constexpr std::size_t StateDim = linalg::mat_rows_v<WMat>;

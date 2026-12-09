@@ -35,6 +35,7 @@ namespace control {
  */
 template <ContinuousStateSpaceLike SS>
   requires linalg::Real<ss_type_t<SS>>
+[[nodiscard("Use the returned discrete-time model")]]
 constexpr auto c2d_zoh(const SS& continuous, ss_type_t<SS> dt) {
   using T = ss_type_t<SS>;
   constexpr std::size_t N = linalg::mat_rows_v<ss_plant_t<SS>>;

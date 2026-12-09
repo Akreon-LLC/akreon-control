@@ -171,6 +171,7 @@ struct StateFeedback {
    *
    * @return K
    */
+  [[nodiscard("Check the numerical event before using the gain")]]
   constexpr auto K(const PMat& P, const YMat& Y) const {
     return recover_state_feedback_gain(P, Y);
   }
