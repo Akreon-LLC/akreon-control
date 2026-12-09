@@ -264,6 +264,7 @@ struct H2StateFeedback {
    *
    * @return K
    */
+  [[nodiscard("Check the numerical event before using the gain")]]
   constexpr auto K(const QMat& Q, const YMat& Y) const {
     return recover_state_feedback_gain(Q, Y);
   }

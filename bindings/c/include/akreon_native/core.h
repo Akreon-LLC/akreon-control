@@ -17,7 +17,7 @@ extern "C" {
 /** @brief Native C ABI minor version. */
 #define AK_NATIVE_VERSION_MINOR 1
 /** @brief Native C ABI patch version. */
-#define AK_NATIVE_VERSION_PATCH 0
+#define AK_NATIVE_VERSION_PATCH 2
 
 /** @brief Maximum canonical trace records copied into native result objects. */
 #define AK_NATIVE_CANONICAL_TRACE_MAX_RECORDS 128
