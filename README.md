@@ -77,9 +77,9 @@ The optional C ABI can also be built independently with `AKREON_CONTROL_BUILD_C_
 
 ## Dependencies
 
-Requires CMake 3.30+ and a C++26 compiler with constexpr math support. CMake reuses existing Linalg and Convex targets when available. Otherwise, it resolves dependencies from local `FETCHCONTENT_SOURCE_DIR_AKREON_*` overrides, installed packages through `CMAKE_PREFIX_PATH`, then FetchContent (default `v0.1.2` for both dependencies). Set the FetchContent revisions with `AKREON_LINALG_GIT_TAG` and `AKREON_CONVEX_GIT_TAG`. Existing build directories retain cached revisions. To pick up the new defaults, configure in a fresh build directory or set both tag variables to `v0.1.2` explicitly.
+Requires CMake 3.30+ and a C++26 compiler with constexpr math support. CMake reuses existing Linalg and Convex targets when available. Otherwise, it resolves dependencies from local `FETCHCONTENT_SOURCE_DIR_AKREON_*` overrides, installed packages through `CMAKE_PREFIX_PATH`, then FetchContent.
 
-For installed dependencies, use packages built from both `v0.1.2` tags to match this combination. Both releases report CMake package version `0.1.2`.
+Control v0.2.0 defaults to Linalg `v0.2.1` and Convex `v0.2.0`. Installed packages must provide at least those versions. Existing build directories retain cached revisions. To use the new defaults, configure in a fresh build directory or pass `-DAKREON_LINALG_GIT_TAG=v0.2.1 -DAKREON_CONVEX_GIT_TAG=v0.2.0`.
 
 ## Build and test
 
