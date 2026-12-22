@@ -170,17 +170,16 @@ struct Horizon {
     F = 2.0 * linalg::transpose(Su) * W * Sx;
   }
 
-  // Shift the previous primal plan and append bounded terminal feedback.
+  // Shift the previous primal plan and append zero acceleration.
   // Rebuild the cost lifts and cone seed for the new horizon; old duals are
   // deliberately reinitialized because their stage alignment has changed.
   template <typename Iterate, typename Problem>
-  auto warm_start(const Iterate& previous, double tail_input,
-                  const Problem& problem) const {
+  auto warm_start(const Iterate& previous, const Problem& problem) const {
     // Native QuadForm appends a norm lift followed by its squared epigraph.
     static_assert(linalg::vector_dim_v<decltype(previous.z)> == N + 2);
     Iterate seed{};
     for (std::size_t i = 0; i + 1 < N; ++i) seed.z(i) = previous.z(i + 1);
-    seed.z(N - 1) = tail_input;
+    seed.z(N - 1) = 0.0;
     Sequence inputs{};
     for (std::size_t i = 0; i < N; ++i) inputs(i) = seed.z(i);
     const auto weighted = H * inputs;

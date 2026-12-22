@@ -30,7 +30,6 @@ int main() {
     using Iterate =
         convex::PrimalDualIterate<Solver::Var, Solver::ConeVar, Solver::NuVar>;
     std::optional<Iterate> previous;
-    double tail_input = 0;
     double max_input = 0, max_velocity = 0;
     std::size_t cold_iterations = 0, warm_iterations = 0,
                 maximum_warm_iterations = 0;
@@ -38,8 +37,7 @@ int main() {
       const auto problem = horizon.problem(state);
       // Cold first; later samples seed the solver from the shifted input plan.
       const auto solver =
-          previous ? Solver(problem,
-                            horizon.warm_start(*previous, tail_input, problem),
+          previous ? Solver(problem, horizon.warm_start(*previous, problem),
                             settings)
                    : Solver(problem, settings);
       check_solve(solver.res, "MPC step " + std::to_string(k));
@@ -70,8 +68,6 @@ int main() {
             std::abs(predicted(1)) > config.max_velocity + 1e-3)
           throw std::runtime_error("MPC prediction violated constraints");
       }
-      tail_input = std::clamp((K * predicted)(0), -config.max_acceleration,
-                              config.max_acceleration);
       previous = solver.res.iterate;
       max_input = std::max(max_input, std::abs(z(0)));
       state = system.state_update(state, linalg::Vector<double, 1>{z(0)});
