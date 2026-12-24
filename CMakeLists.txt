@@ -7,7 +7,7 @@ include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 include(cmake/AkreonDependencies.cmake)
 akreon_resolve_dependency(linalg AkreonLinalg Akreon::Linalg 0.2.1 v0.2.2)
-akreon_resolve_dependency(convex AkreonConvex Akreon::Convex 0.2.0 v0.2.0)
+akreon_resolve_dependency(convex AkreonConvex Akreon::Convex 0.2.0 v0.2.1)
 
 if(AKREON_CONTROL_ENABLE_SANITIZERS)
   if(NOT TARGET Akreon::LinalgSanitizers)
