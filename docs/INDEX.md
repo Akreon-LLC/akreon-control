@@ -5,7 +5,7 @@ Optimal and robust control and state estimation in C++26.
 ## Start here
 
 - [Build, install, and examples](https://github.com/Akreon-LLC/akreon-control#readme)
-- [Architecture](ARCHITECTURE.md): source organization and design.
+- [Architecture](ARCHITECTURE.md) follows plant models through synthesis and gain recovery.
 - [Support and roadmap](ROADMAP.md): implemented capabilities and limitations.
 - \ref control "API reference": types and functions.
 

@@ -6,6 +6,8 @@ PROJECT_BRIEF          = "Optimal and robust control and state estimation in C++
 OUTPUT_DIRECTORY       = docs/doxygen
 INPUT                  = include/akreon bindings/c/include docs/INDEX.md docs/ARCHITECTURE.md docs/ROADMAP.md \
                          examples/mpc/README.md examples/mhe/README.md examples/clf_cbf_qp/README.md
+IMAGE_PATH             = docs/images
+HTML_EXTRA_FILES       = docs/headers.svg
 FILE_PATTERNS          = *.hpp *.h *.md
 RECURSIVE              = YES
 EXCLUDE_PATTERNS       = */docs/doxygen/*

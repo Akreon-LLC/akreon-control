@@ -36,7 +36,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Akreon-LLC/akreon-linalg
-          ref: ${{ vars.AKREON_LINALG_REF || 'v0.2.1' }}
+          ref: ${{ vars.AKREON_LINALG_REF || 'v0.2.2' }}
           path: .deps/akreon-linalg
           token: ${{ secrets.AKREON_DEPENDENCY_TOKEN || github.token }}
 
